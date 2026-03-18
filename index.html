@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)file:///C:/Users/Usuario/Downloads/sjltc_turnos_91.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SJLTC — Turnos</title>
+<link href="file:///C:/Users/Usuario/Downloads/SJLTC%20%E2%80%94%20Turnos_files/css2" rel="stylesheet">
+<style>
+:root {
+  --bg:         #0a0f0d;
+  --s1:         #111a15;
+  --s2:         #172010;
+  --border:     #1e3024;
+  --border2:    #243a2a;
+  --green:      #4ade80;
+  --green-dim:  rgba(74,222,128,0.13);
+  --green-muted:rgba(74,222,128,0.06);
+  --blue:       #60a5fa;
+  --blue-dim:   rgba(96,165,250,0.13);
+  --red:        #f87171;
+  --red-dim:    rgba(248,113,113,0.10);
+  --orange:     #fb923c;
+  --orange-dim: rgba(251,146,60,0.10);
+  --purple:     #a78bfa;
+  --purple-dim: rgba(167,139,250,0.10);
+  --text:       #e2f0e6;
+  --t2:         #7a9e84;
+  --t3:         #3d5e46;
+  --mono:       'DM Mono', monospace;
+  --display:    'Bebas Neue', sans-serif;
+  --sans:       'DM Sans', sans-serif;
+  /* aliases para compatibilidad con v2 */
+  --gdim:       rgba(74,222,128,0.13);
+  --bdim:       rgba(96,165,250,0.13);
+  --rdim:       rgba(248,113,113,0.10);
+  --odim:       rgba(251,146,60,0.10);
+  --pdim:       rgba(167,139,250,0.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;min-height:100vh}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px}
+
+/* Grid overlay */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(74,222,128,.025) 1px,transparent 1px),
+                    linear-gradient(90deg,rgba(74,222,128,.025) 1px,transparent 1px);
+  background-size:40px 40px}
+
+/* ===== LAYOUT ===== */
+.shell{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100vh}
+
+/* Header */
+.hdr{display:flex;align-items:flex-end;justify-content:space-between;padding:0 24px 14px;
+  border-bottom:1px solid var(--border);background:rgba(10,15,13,.97);backdrop-filter:blur(10px);
+  position:sticky;top:0;z-index:100;flex-shrink:0;flex-wrap:wrap;gap:8px}
+.hdr-left{display:flex;align-items:center;gap:14px}
+.logo-block{display:flex;align-items:center;gap:12px}
+.logo-ball{font-size:32px;line-height:1;animation:wobble 4s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.logo-row{display:flex;align-items:baseline;gap:8px}
+.logo{font-family:var(--display);font-size:42px;letter-spacing:2px;line-height:1;color:var(--green)}
+.logo-tag{font-family:var(--mono);font-size:10px;color:#0a0f0d;background:var(--green);
+  padding:2px 6px;border-radius:4px;letter-spacing:1px;font-weight:500;margin-bottom:2px}
+.logo-sub{font-family:var(--mono);font-size:10px;color:var(--t3);letter-spacing:2px;text-transform:uppercase}
+.hdr-status{display:flex;align-items:center;gap:10px}
+.status-chip{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;
+  padding:4px 12px;border-radius:20px;border:1px solid var(--border2)}
+.status-chip.green{background:var(--green-dim);color:var(--green);border-color:rgba(74,222,128,.3)}
+.status-chip.purple{background:var(--purple-dim);color:var(--purple);border-color:rgba(167,139,250,.3)}
+.sdot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.b-run .sdot{animation:pulse 1s infinite}
+.hdr-right{display:flex;align-items:flex-end;gap:14px}
+.clock-wrap{text-align:right}
+.clock-time{font-family:var(--mono);font-size:20px;color:var(--green);display:block;font-weight:500}
+.clock-date{font-family:var(--mono);font-size:10px;color:var(--t2)}
+.botete-mood{font-family:var(--mono);font-size:10px;color:var(--t2);letter-spacing:1px;
+  background:var(--s2);border:1px solid var(--border);border-radius:20px;padding:3px 10px;
+  white-space:nowrap;margin-bottom:1px;transition:all .3s}
+
+/* Main two-column */
+.main{display:grid;grid-template-columns:300px 1fr;flex:1;min-height:0;align-items:start}
+
+/* LEFT PANEL */
+.left{background:var(--s1);border-right:1px solid var(--border);display:flex;flex-direction:column;
+  position:sticky;top:58px;height:calc(100vh - 58px);overflow-y:auto;overflow-x:hidden}
+.left::-webkit-scrollbar{width:3px}
+.left::-webkit-scrollbar-thumb{background:var(--border2)}
+
+.lsep{height:1px;background:var(--border);margin:0}
+
+
+/* Court mobile blocks — also used outside media query */
+.court-block{border:1px solid var(--border);border-radius:12px;margin:6px 10px;overflow:hidden;background:var(--s1)}
+.court-hdr-mobile{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.court-hdr-mobile:active{background:var(--s2)}
+.court-name-mobile{font-family:var(--display);font-size:20px;letter-spacing:2px;color:var(--text)}
+.court-free-mobile{font-family:var(--mono);font-size:10px;color:var(--t2);margin-top:2px}
+.court-arrow{font-size:11px;color:var(--t3);transition:transform .25s}
+.court-arrow.open{transform:rotate(180deg)}
+.court-slots-mobile{overflow:hidden;max-height:0;transition:max-height .35s ease}
+.court-slots-mobile.open{max-height:1200px}
+.court-slots-inner{padding:10px 12px 14px;display:flex;flex-wrap:wrap;gap:7px}
+.mobile-section-hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.mobile-section-hdr:active{background:var(--s1)}
+.mobile-section-title{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--t2);text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.mobile-section-count{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:1px 7px;font-size:9px;color:var(--green)}
+.mobile-section-arrow{font-size:11px;color:var(--t3);transition:transform .25s}
+.mobile-section-arrow.open{transform:rotate(180deg)}
+.mobile-section-body{overflow:hidden;max-height:0;transition:max-height .35s ease}
+.mobile-section-body.open{max-height:3000px}
+
+
+/* Court mobile blocks — globales para que JS los pueda usar */
+.court-block{border:1px solid var(--border);border-radius:12px;margin:6px 10px;overflow:hidden;background:var(--s1)}
+.court-hdr-mobile{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.court-hdr-mobile:active{background:var(--s2)}
+.court-name-mobile{font-family:var(--display);font-size:20px;letter-spacing:2px;color:var(--text)}
+.court-free-mobile{font-family:var(--mono);font-size:10px;color:var(--t2);margin-top:2px}
+.court-arrow{font-size:11px;color:var(--t3);transition:transform .25s}
+.court-arrow.open{transform:rotate(180deg)}
+.court-slots-mobile{overflow:hidden;max-height:0;transition:max-height .35s ease}
+.court-slots-mobile.open{max-height:1200px}
+.court-slots-inner{padding:10px 12px 14px;display:flex;flex-wrap:wrap;gap:7px}
+.mobile-section-hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.mobile-section-hdr:active{background:var(--s1)}
+.mobile-section-title{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--t2);text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.mobile-section-count{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:1px 7px;font-size:9px;color:var(--green)}
+.mobile-section-arrow{font-size:11px;color:var(--t3);transition:transform .25s}
+.mobile-section-arrow.open{transform:rotate(180deg)}
+.mobile-section-body{overflow:hidden;max-height:0;transition:max-height .35s ease}
+.mobile-section-body.open{max-height:3000px}
+/* Mobile: stack vertical */
+.mobile-section{display:none}
+@media(max-width:700px){
+  /* Layout */
+  .mobile-section{display:block}
+  .main{grid-template-columns:1fr}
+  .left{position:static;height:auto;border-right:none;border-bottom:none;padding:0}
+  .left .cal-wrap,.left .res-title,.left .res-cards{display:none}
+  .right{height:auto}
+  .date-bar,.ctrl-bar{position:static}
+
+  /* Header compacto */
+  .hdr{padding:8px 12px;gap:6px}
+  .logo{font-size:24px;letter-spacing:3px}
+  .logo-ball{font-size:18px}
+  .hdr-status{gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:55vw}
+  .status-chip{font-size:9px;padding:2px 7px}
+  .botete-mood{font-size:9px;padding:2px 7px}
+  .hdr-right{gap:4px}
+  .clock{font-size:13px}
+  .clock-date{font-size:8px}
+
+  /* Secciones colapsables */
+  .mobile-section{border-bottom:1px solid var(--border)}
+
+  /* Date bar mobile */
+  .date-bar{padding:10px 12px;gap:8px}
+  .date-label{font-size:13px;letter-spacing:1px}
+  .dbn{padding:4px 12px;font-size:16px}
+
+  /* Ctrl bar mobile — compacta */
+  .ctrl-bar{padding:6px 12px;gap:6px;flex-wrap:wrap}
+  .legend{gap:6px;flex-wrap:wrap}
+  .legend span{font-size:9px}
+  .filter-label{font-size:10px}
+
+  /* Canchas colapsables */
+  .court-block{border:1px solid var(--border);border-radius:12px;
+    margin:6px 10px;overflow:hidden;background:var(--s1)}
+  .court-hdr-mobile{display:flex;align-items:center;justify-content:space-between;
+    padding:13px 16px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+  .court-hdr-mobile:active{background:var(--s2)}
+  .court-name-mobile{font-family:var(--display);font-size:20px;letter-spacing:2px;color:var(--text)}
+  .court-free-mobile{font-family:var(--mono);font-size:10px;color:var(--t2);margin-top:2px}
+  .court-arrow{font-size:11px;color:var(--t3);transition:transform .25s}
+  .court-arrow.open{transform:rotate(180deg)}
+  .court-slots-mobile{overflow:hidden;max-height:0;transition:max-height .35s ease}
+  .court-slots-mobile.open{max-height:1200px}
+  .court-slots-inner{padding:10px 12px 14px;display:flex;flex-wrap:wrap;gap:7px}
+
+  /* Pills mobile */
+  .slot-pill{font-size:11px !important;padding:8px 11px !important}
+
+  /* Cards mobile */
+  .rcard{padding:12px 14px}
+  .rcard-date{font-size:18px}
+  .rcard-time{font-size:12px}
+}
+
+/* Calendar */
+.cal-wrap{padding:18px}
+.cal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-title{font-family:var(--display);font-size:16px;letter-spacing:2px;color:var(--text);text-transform:uppercase}
+.cal-btn{background:none;border:1px solid var(--border);border-radius:6px;color:var(--t2);
+  font-size:14px;cursor:pointer;padding:3px 10px;transition:all .15s;line-height:1.6}
+.cal-btn:hover{border-color:var(--green);color:var(--green)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-dow{text-align:center;font-family:var(--mono);font-size:9px;color:var(--t3);padding:3px 0 5px;letter-spacing:.5px}
+.cal-day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:5px;font-family:var(--mono);font-size:11px;color:var(--t2);height:28px;cursor:pointer;transition:all .1s}
+.cal-day:hover{background:var(--border);color:var(--text)}
+.cal-day.today{background:rgba(74,222,128,.12);color:var(--green);font-weight:700}
+.cal-day.selected{background:var(--green);color:#0a0f0d;font-weight:700}
+.cal-day.other-month{opacity:.2;cursor:default}
+.cal-day.other-month:hover{background:none}
+.cal-day.has-any{color:var(--text)}
+.cal-dots{display:flex;gap:2px;position:absolute;bottom:2px}
+.dot-g{width:4px;height:4px;border-radius:50%;background:var(--green)}
+.dot-p{width:4px;height:4px;border-radius:50%;background:var(--purple)}
+.cal-legend{display:flex;gap:12px;margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--t2)}
+.cal-legend span{display:flex;align-items:center;gap:5px}
+
+/* Mis Reservas section */
+.res-title{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--t2);text-transform:uppercase;
+  padding:14px 18px 8px;display:flex;align-items:center;justify-content:space-between}
+.res-refresh{background:none;border:1px solid var(--border);border-radius:6px;color:var(--t2);
+  cursor:pointer;font-size:13px;transition:all .15s;padding:2px 8px;line-height:1.6}
+.res-refresh:hover{border-color:var(--green);color:var(--green)}
+.res-cards{padding:0 12px 16px}
+
+/* Reservation card (left panel) */
+.rcard{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;
+  margin-bottom:8px;cursor:default;transition:border-color .15s}
+.rcard:last-child{margin-bottom:0}
+.rcard.confirmed{border-left:3px solid var(--green)}
+.rcard.scheduled{border-left:3px solid var(--purple)}
+.rcard.error{border-left:3px solid var(--red)}
+.rcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.rcard-date{font-family:var(--display);font-size:20px;color:var(--text);letter-spacing:2px;line-height:1}
+.rcard-time{font-family:var(--mono);font-size:13px;color:var(--green);font-weight:500;margin-top:4px;letter-spacing:.5px}
+.rcard-court{font-family:var(--mono);font-size:11px;color:var(--t2);margin-top:3px}
+.rcard-actions{display:flex;gap:5px;flex-shrink:0}
+.rcard-btn{background:none;border:1px solid var(--border);border-radius:6px;color:var(--t3);
+  padding:4px 8px;font-size:12px;cursor:pointer;transition:all .12s;text-decoration:none;line-height:1}
+.rcard-btn:hover{border-color:var(--t2);color:var(--text)}
+.rcard-btn.del:hover{border-color:var(--red);color:var(--red)}
+.rcard-countdown{font-family:var(--mono);font-size:10px;color:var(--purple);margin-top:4px}
+.rcard-badge{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:10px;
+  padding:2px 8px;border-radius:20px;margin-top:6px;border:1px solid transparent}
+.rcard-badge.ok{background:rgba(74,222,128,.1);color:var(--green);border-color:rgba(74,222,128,.3)}
+.rcard-badge.sched{background:var(--purple-dim);color:var(--purple);border-color:rgba(167,139,250,.3)}
+.rcard-badge.err{background:var(--red-dim);color:var(--red);border-color:rgba(248,113,113,.3)}
+.rcard-badge.run{background:var(--blue-dim);color:var(--blue);border-color:rgba(96,165,250,.3)}
+.rival-editor-inline{display:flex;gap:6px;margin-top:8px;align-items:center}
+.rival-editor-inline input{flex:1;background:var(--s1);border:1px solid var(--purple);border-radius:6px;
+  padding:5px 10px;color:var(--text);font-family:var(--mono);font-size:12px;outline:none}
+.rival-editor-inline .rsave{background:var(--purple);border:none;border-radius:6px;color:#fff;
+  padding:5px 10px;font-size:12px;cursor:pointer;font-family:var(--mono);font-weight:500}
+.rival-editor-inline .rcanc{background:none;border:1px solid var(--border);border-radius:6px;color:var(--t2);
+  padding:5px 8px;font-size:12px;cursor:pointer}
+.empty-res{font-family:var(--mono);font-size:11px;color:var(--t3);padding:16px 4px;text-align:center}
+
+/* RIGHT PANEL */
+.right{display:flex;flex-direction:column;min-height:0;overflow-y:auto}
+.right::-webkit-scrollbar{width:4px}
+.right::-webkit-scrollbar-thumb{background:var(--border2)}
+
+/* Date nav bar */
+.date-bar{display:flex;align-items:center;gap:0;border-bottom:1px solid var(--border);
+  background:var(--bg);flex-shrink:0;position:sticky;top:0;z-index:10}
+.dbn{background:transparent;border:none;border-right:1px solid var(--border);padding:14px 22px;
+  color:var(--t2);font-size:20px;cursor:pointer;transition:all .15s;flex-shrink:0}
+.dbn:last-of-type{border-right:none;border-left:1px solid var(--border)}
+.dbn:hover{background:var(--border);color:var(--green)}
+.dbn:disabled{opacity:.2;cursor:not-allowed}
+.date-label{flex:1;text-align:center;font-family:var(--display);font-size:22px;letter-spacing:2px;
+  color:var(--text);cursor:pointer;padding:12px 0;transition:color .15s;
+  border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.date-label:hover{color:var(--green)}
+input[type=date]#b-fecha{display:none}
+
+/* Filter + legend bar */
+.ctrl-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;
+  border-bottom:1px solid var(--border);background:var(--s1);flex-shrink:0;flex-wrap:wrap;gap:8px;
+  position:sticky;top:50px;z-index:9}
+.filter-row{display:flex;align-items:center;gap:10px}
+.toggle-switch{position:relative;width:36px;height:20px;cursor:pointer}
+.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-track{position:absolute;inset:0;background:var(--border2);border-radius:20px;transition:.2s}
+.toggle-thumb{position:absolute;width:14px;height:14px;left:3px;top:3px;background:var(--t2);border-radius:50%;transition:.2s}
+.toggle-switch input:checked~.toggle-track{background:var(--green)}
+.toggle-switch input:checked~.toggle-thumb{transform:translateX(16px);background:#0a0f0d}
+.filter-label{font-family:var(--mono);font-size:12px;color:var(--t2);cursor:pointer;user-select:none}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--t2);align-items:center}
+.ldot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+
+/* Court grid */
+.courts-wrap{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+#courts-mobile{display:none}
+@media(max-width:700px){
+  .courts-wrap{display:none}
+  #courts-mobile{display:block}
+}
+
+/* Court card */
+.court-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.court-hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;
+  background:var(--s1);border-bottom:1px solid var(--border)}
+.court-name{font-family:var(--display);font-size:24px;letter-spacing:1px;color:var(--text)}
+.court-free{font-family:var(--mono);font-size:11px}
+.pills-wrap{padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px}
+
+/* Pills */
+.pill{padding:7px 13px;border-radius:20px;font-family:var(--mono);font-size:12px;
+  white-space:nowrap;transition:all .12s}
+.pill-free{background:var(--green-dim);color:var(--green);border:1px solid rgba(74,222,128,.3);cursor:pointer}
+.pill-free:hover{background:rgba(74,222,128,.22);transform:scale(1.04);border-color:rgba(74,222,128,.5)}
+.pill-locked{background:var(--green-muted);color:#3d6b4a;border:1px solid rgba(74,222,128,.12);cursor:not-allowed}
+.pill-pending{background:rgba(167,139,250,.12);color:var(--purple);border:1px solid rgba(167,139,250,.3);cursor:not-allowed;font-weight:600}
+.pill-booked{background:var(--red-dim);color:var(--red);border:1px solid rgba(248,113,113,.2)}
+.pill-maint{background:var(--orange-dim);color:var(--orange);border:1px solid rgba(251,146,60,.2)}
+.pill-mine{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(96,165,250,.3);font-weight:600}
+.pill-sel{outline:2px solid white;outline-offset:2px;font-weight:700}
+
+/* Banner */
+.day-banner{padding:10px 16px;border-radius:8px;font-family:var(--mono);font-size:12px}
+.day-banner.mine{background:var(--blue-dim);border:1px solid rgba(96,165,250,.4);color:var(--blue)}
+.day-banner.sched{background:var(--purple-dim);border:1px solid rgba(167,139,250,.4);color:var(--purple)}
+.day-banner b{font-weight:600}
+.day-banner small{color:var(--t2);font-size:11px;display:block;margin-top:2px}
+
+/* Booking popup */
+.book-popup{padding:0 16px 12px}
+.book-popup-inner{background:var(--s2);border:1px solid var(--green);
+  border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;animation:tslide .2s ease}
+@keyframes tslide{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.popup-info{display:flex;flex-direction:column;gap:4px}
+.popup-slot{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--green)}
+.popup-meta{font-family:var(--mono);font-size:11px;color:var(--t2)}
+.popup-exec{font-family:var(--mono);font-size:11px;color:var(--purple)}
+.popup-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.popup-rival{background:var(--bg);border:1px solid var(--border);border-radius:8px;
+  padding:8px 12px;color:var(--text);font-family:var(--mono);font-size:12px;width:160px;outline:none;
+  transition:border-color .15s}
+.popup-rival:focus{border-color:var(--green)}
+.btn-book{background:var(--green);color:#0a0f0d;border:none;border-radius:8px;
+  padding:10px 24px;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:1px;
+  cursor:pointer;transition:all .2s;text-transform:uppercase}
+.btn-book:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-close{background:none;border:1px solid var(--border);border-radius:8px;color:var(--t2);
+  padding:9px 11px;cursor:pointer;font-size:13px;transition:all .15s}
+.btn-close:hover{border-color:var(--red);color:var(--red)}
+
+/* Misc */
+.spinner{display:inline-block;width:13px;height:13px;border:2px solid var(--border);
+  border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.loading-msg{font-family:var(--mono);font-size:12px;color:var(--t2);padding:24px 14px;text-align:center}
+.empty-state{font-family:var(--mono);font-size:12px;color:var(--t3);padding:28px;text-align:center}
+#toasts{position:fixed;top:18px;right:18px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:12px 16px;
+  font-family:var(--mono);font-size:12px;color:var(--text);max-width:300px;display:flex;gap:8px;
+  line-height:1.5;animation:tslide .3s ease}
+.toast.success{border-color:var(--green)}.toast.error{border-color:var(--red)}.toast.warn{border-color:var(--orange)}
+</style>
+</head>
+<body>
+<div id="toasts"></div>
+<div class="shell">
+
+  <!-- HEADER -->
+  <header class="hdr">
+    <div class="hdr-left">
+      <div class="logo-block">
+        <span class="logo-ball">🎾</span>
+        <div>
+          <div class="logo-row">
+            <span class="logo">BOTETE</span>
+            <span class="logo-tag">BOT</span>
+          </div>
+          <div class="logo-sub">SJLTC · Reservas automáticas</div>
+        </div>
+      </div>
+    </div>
+    <div class="hdr-status" id="hdr-status"><div class="status-chip purple"><span class="sdot"></span>1 programada</div></div>
+    <div class="hdr-right">
+      <div class="clock-wrap">
+        <span class="clock-time" id="clock">10:05:21 p.&nbsp;m.</span>
+        <span class="clock-date" id="clock-date">MAR, 10 MAR</span>
+      </div>
+      <div class="botete-mood" id="botete-mood" title="Estado del bot">🤖 listo</div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- LEFT: calendario + mis reservas -->
+    <div class="left">
+
+      <!-- Mini calendar (desktop) -->
+      <div class="cal-wrap">
+        <div class="cal-hdr">
+          <button class="cal-btn" onclick="calShift(-1)">‹</button>
+          <span class="cal-title" id="cal-title">MAR 2026</span>
+          <button class="cal-btn" onclick="calShift(1)">›</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"><div class="cal-dow">L</div><div class="cal-dow">M</div><div class="cal-dow">X</div><div class="cal-dow">J</div><div class="cal-dow">V</div><div class="cal-dow">S</div><div class="cal-dow">D</div><div class="cal-day other-month">23</div><div class="cal-day other-month">24</div><div class="cal-day other-month">25</div><div class="cal-day other-month">26</div><div class="cal-day other-month">27</div><div class="cal-day other-month">28</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-01&#39;)">1</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-02&#39;)">2</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-03&#39;)">3</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-04&#39;)">4</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-05&#39;)">5</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-06&#39;)">6</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-07&#39;)">7</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-08&#39;)">8</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-09&#39;)">9</div><div class="cal-day today" onclick="jumpToDate(&#39;2026-03-10&#39;)">10</div><div class="cal-day selected" onclick="jumpToDate(&#39;2026-03-11&#39;)">11</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-12&#39;)">12</div><div class="cal-day has-any" onclick="jumpToDate(&#39;2026-03-13&#39;)">13<div class="cal-dots"><div class="dot-p"></div></div></div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-14&#39;)">14</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-15&#39;)">15</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-16&#39;)">16</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-17&#39;)">17</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-18&#39;)">18</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-19&#39;)">19</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-20&#39;)">20</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-21&#39;)">21</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-22&#39;)">22</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-23&#39;)">23</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-24&#39;)">24</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-25&#39;)">25</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-26&#39;)">26</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-27&#39;)">27</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-28&#39;)">28</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-29&#39;)">29</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-30&#39;)">30</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-31&#39;)">31</div><div class="cal-day other-month">1</div><div class="cal-day other-month">2</div><div class="cal-day other-month">3</div><div class="cal-day other-month">4</div><div class="cal-day other-month">5</div></div>
+        <div class="cal-legend">
+          <span><span class="dot-g" style="width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block"></span>Confirmada</span>
+          <span><span class="dot-p" style="width:6px;height:6px;border-radius:50%;background:var(--purple);display:inline-block"></span>Programada</span>
+        </div>
+      </div>
+
+      <div class="lsep"></div>
+
+      <!-- Mis Reservas (desktop) -->
+      <div class="res-title">
+        <span>Mis Reservas</span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span id="misturnos-status" style="font-family:var(--mono);font-size:9px;color:var(--t3)">1 programada</span>
+          <button class="res-refresh" onclick="loadMisTurnos()" title="Actualizar">↻</button>
+        </div>
+      </div>
+      <div class="res-cards" id="res-cards"><div class="rcard error" id="jcard-1773020991732">
+        <div class="rcard-top">
+          <div>
+            <div class="rcard-date">JUE 12 MAR</div>
+            <div class="rcard-time">7:50 PM → 9:00 PM</div>
+            <div class="rcard-court">Cancha 1 · <i>vs BUSCAR RIVAL</i></div>
+            
+            <div style="font-family:var(--mono);font-size:9px;color:var(--red);margin-top:2px">PC suspendida o servidor caído — execAt 22:49 ya pasó</div>
+          </div>
+          <div class="rcard-actions">
+            
+            <button class="rcard-btn del" onclick="deleteJob(1773020991732)" title="Eliminar">✕</button>
+          </div>
+        </div>
+        <div><span class="rcard-badge err"><span class="sdot"></span>Expirada</span></div>
+      </div><div class="rcard scheduled" id="jcard-1773024115079">
+        <div class="rcard-top">
+          <div>
+            <div class="rcard-date">VIE 13 MAR</div>
+            <div class="rcard-time">6:50 PM → 7:50 PM</div>
+            <div class="rcard-court">Cancha 2 · <i>vs BUSCAR RIVAL</i></div>
+            <div class="rcard-countdown">⏳ 20h 44m</div>
+            
+          </div>
+          <div class="rcard-actions">
+            <button class="rcard-btn" onclick="editRivalCard(&#39;job&#39;,1773024115079)" title="Editar rival">✏</button>
+            <button class="rcard-btn del" onclick="deleteJob(1773024115079)" title="Eliminar">✕</button>
+          </div>
+        </div>
+        <div><span class="rcard-badge sched"><span class="sdot"></span>Programada</span></div>
+      </div></div>
+
+      <!-- MOBILE: calendario (cerrado por defecto) -->
+      <div class="mobile-section">
+        <div class="mobile-section-hdr" onclick="mobileToggle(&#39;mob-cal&#39;)">
+          <span class="mobile-section-title">📅 Calendario</span>
+          <span class="mobile-section-arrow" id="mob-cal-arrow">▼</span>
+        </div>
+        <div class="mobile-section-body" id="mob-cal-body">
+          <div style="padding:0 4px 8px">
+            <div class="cal-wrap" style="padding:12px">
+              <div class="cal-hdr">
+                <button class="cal-btn" onclick="calShift(-1)">‹</button>
+                <span class="cal-title" id="cal-title-mob">MAR 2026</span>
+                <button class="cal-btn" onclick="calShift(1)">›</button>
+              </div>
+              <div class="cal-grid" id="cal-grid-mob"><div class="cal-dow">L</div><div class="cal-dow">M</div><div class="cal-dow">X</div><div class="cal-dow">J</div><div class="cal-dow">V</div><div class="cal-dow">S</div><div class="cal-dow">D</div><div class="cal-day other-month">23</div><div class="cal-day other-month">24</div><div class="cal-day other-month">25</div><div class="cal-day other-month">26</div><div class="cal-day other-month">27</div><div class="cal-day other-month">28</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-01&#39;)">1</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-02&#39;)">2</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-03&#39;)">3</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-04&#39;)">4</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-05&#39;)">5</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-06&#39;)">6</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-07&#39;)">7</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-08&#39;)">8</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-09&#39;)">9</div><div class="cal-day today" onclick="jumpToDate(&#39;2026-03-10&#39;)">10</div><div class="cal-day selected" onclick="jumpToDate(&#39;2026-03-11&#39;)">11</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-12&#39;)">12</div><div class="cal-day has-any" onclick="jumpToDate(&#39;2026-03-13&#39;)">13<div class="cal-dots"><div class="dot-p"></div></div></div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-14&#39;)">14</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-15&#39;)">15</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-16&#39;)">16</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-17&#39;)">17</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-18&#39;)">18</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-19&#39;)">19</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-20&#39;)">20</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-21&#39;)">21</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-22&#39;)">22</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-23&#39;)">23</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-24&#39;)">24</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-25&#39;)">25</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-26&#39;)">26</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-27&#39;)">27</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-28&#39;)">28</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-29&#39;)">29</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-30&#39;)">30</div><div class="cal-day" onclick="jumpToDate(&#39;2026-03-31&#39;)">31</div><div class="cal-day other-month">1</div><div class="cal-day other-month">2</div><div class="cal-day other-month">3</div><div class="cal-day other-month">4</div><div class="cal-day other-month">5</div></div>
+              <div class="cal-legend">
+                <span><span class="dot-g" style="width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block"></span>Confirmada</span>
+                <span><span class="dot-p" style="width:6px;height:6px;border-radius:50%;background:var(--purple);display:inline-block"></span>Programada</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE: mis reservas (abierto por defecto) -->
+      <div class="mobile-section">
+        <div class="mobile-section-hdr" onclick="mobileToggle(&#39;mob-res&#39;)">
+          <span class="mobile-section-title">🎾 Mis Reservas <span class="mobile-section-count" id="mob-res-count">2</span></span>
+          <span class="mobile-section-arrow open" id="mob-res-arrow">▼</span>
+        </div>
+        <div class="mobile-section-body open" id="mob-res-body" style="max-height: 3000px;">
+          <div id="res-cards-mob" style="padding:4px 10px 14px"><div class="rcard error" id="jcard-1773020991732">
+        <div class="rcard-top">
+          <div>
+            <div class="rcard-date">JUE 12 MAR</div>
+            <div class="rcard-time">7:50 PM → 9:00 PM</div>
+            <div class="rcard-court">Cancha 1 · <i>vs BUSCAR RIVAL</i></div>
+            
+            <div style="font-family:var(--mono);font-size:9px;color:var(--red);margin-top:2px">PC suspendida o servidor caído — execAt 22:49 ya pasó</div>
+          </div>
+          <div class="rcard-actions">
+            
+            <button class="rcard-btn del" onclick="deleteJob(1773020991732)" title="Eliminar">✕</button>
+          </div>
+        </div>
+        <div><span class="rcard-badge err"><span class="sdot"></span>Expirada</span></div>
+      </div><div class="rcard scheduled" id="jcard-1773024115079">
+        <div class="rcard-top">
+          <div>
+            <div class="rcard-date">VIE 13 MAR</div>
+            <div class="rcard-time">6:50 PM → 7:50 PM</div>
+            <div class="rcard-court">Cancha 2 · <i>vs BUSCAR RIVAL</i></div>
+            <div class="rcard-countdown">⏳ 20h 44m</div>
+            
+          </div>
+          <div class="rcard-actions">
+            <button class="rcard-btn" onclick="editRivalCard(&#39;job&#39;,1773024115079)" title="Editar rival">✏</button>
+            <button class="rcard-btn del" onclick="deleteJob(1773024115079)" title="Eliminar">✕</button>
+          </div>
+        </div>
+        <div><span class="rcard-badge sched"><span class="sdot"></span>Programada</span></div>
+      </div></div>
+        </div>
+      </div>
+
+    </div><!-- /left -->
+
+    <!-- RIGHT: fecha + canchas -->
+    <div class="right">
+
+      <!-- Date nav -->
+      <div class="date-bar">
+        <button class="dbn" id="btn-prev" onclick="shiftDate(-1)">‹</button>
+        <div class="date-label" id="date-display" onclick="document.getElementById(&#39;b-fecha&#39;).showPicker()">MIÉRCOLES 11 MAR 2026</div>
+        <input type="date" id="b-fecha">
+        <button class="dbn" onclick="shiftDate(1)">›</button>
+      </div>
+
+      <!-- Controls -->
+      <div class="ctrl-bar">
+        <div class="filter-row">
+          <label class="toggle-switch" for="filter-tog">
+            <input type="checkbox" id="filter-tog" onchange="renderAvail()">
+            <div class="toggle-track"></div>
+            <div class="toggle-thumb"></div>
+          </label>
+          <span class="filter-label" onclick="document.getElementById(&#39;filter-tog&#39;).click()">Solo disponibles</span>
+        </div>
+        <div class="legend">
+          <span><span class="ldot" style="background:var(--green)"></span>Libre</span>
+          <span><span class="ldot" style="background:var(--t3)"></span>No disp.</span>
+          <span><span class="ldot" style="background:var(--red)"></span>Ocupado</span>
+          <span><span class="ldot" style="background:var(--orange)"></span>Mantenimiento</span>
+          <span><span class="ldot" style="background:var(--blue)"></span>Mío</span>
+          <span><span class="ldot" style="background:var(--purple)"></span>Programado</span>
+        </div>
+      </div>
+
+      <!-- Avail desktop -->
+      <div class="courts-wrap" id="avail-wrap"><div class="court-card">
+      <div class="court-hdr">
+        <span class="court-name">Cancha 1</span>
+        <span class="court-free" style="color:var(--green)">15 libres</span>
+      </div>
+      <div class="pills-wrap"><div class="pill pill-free" onclick="selectSlot(&#39;7:00 AM&#39;,&#39;8:00 AM&#39;,&#39;1&#39;,this)">7:00 AM · 8:00 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;8:10 AM&#39;,&#39;9:10 AM&#39;,&#39;1&#39;,this)">8:10 AM · 9:10 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;9:20 AM&#39;,&#39;10:20 AM&#39;,&#39;1&#39;,this)">9:20 AM · 10:20 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;10:30 AM&#39;,&#39;11:30 AM&#39;,&#39;1&#39;,this)">10:30 AM · 11:30 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;11:40 AM&#39;,&#39;12:40 PM&#39;,&#39;1&#39;,this)">11:40 AM · 12:40 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;12:50 PM&#39;,&#39;1:50 PM&#39;,&#39;1&#39;,this)">12:50 PM · 1:50 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;2:00 PM&#39;,&#39;3:00 PM&#39;,&#39;1&#39;,this)">2:00 PM · 3:00 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;3:10 PM&#39;,&#39;4:10 PM&#39;,&#39;1&#39;,this)">3:10 PM · 4:10 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;4:20 PM&#39;,&#39;5:20 PM&#39;,&#39;1&#39;,this)">4:20 PM · 5:20 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;5:30 PM&#39;,&#39;6:30 PM&#39;,&#39;1&#39;,this)">5:30 PM · 6:30 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;6:40 PM&#39;,&#39;7:40 PM&#39;,&#39;1&#39;,this)">6:40 PM · 7:40 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;7:50 PM&#39;,&#39;8:50 PM&#39;,&#39;1&#39;,this)">7:50 PM · 8:50 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;9:00 PM&#39;,&#39;10:00 PM&#39;,&#39;1&#39;,this)">9:00 PM · 10:00 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;10:10 PM&#39;,&#39;11:10 PM&#39;,&#39;1&#39;,this)">10:10 PM · 11:10 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;11:20 PM&#39;,&#39;12:20 AM&#39;,&#39;1&#39;,this)">11:20 PM · 12:20 AM</div></div>
+    </div><div class="court-card">
+      <div class="court-hdr">
+        <span class="court-name">Cancha 2</span>
+        <span class="court-free" style="color:var(--green)">15 libres</span>
+      </div>
+      <div class="pills-wrap"><div class="pill pill-free" onclick="selectSlot(&#39;7:10 AM&#39;,&#39;8:10 AM&#39;,&#39;2&#39;,this)">7:10 AM · 8:10 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;8:20 AM&#39;,&#39;9:20 AM&#39;,&#39;2&#39;,this)">8:20 AM · 9:20 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;9:30 AM&#39;,&#39;10:30 AM&#39;,&#39;2&#39;,this)">9:30 AM · 10:30 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;10:40 AM&#39;,&#39;11:40 AM&#39;,&#39;2&#39;,this)">10:40 AM · 11:40 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;11:50 AM&#39;,&#39;12:50 PM&#39;,&#39;2&#39;,this)">11:50 AM · 12:50 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;1:00 PM&#39;,&#39;2:00 PM&#39;,&#39;2&#39;,this)">1:00 PM · 2:00 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;2:10 PM&#39;,&#39;3:10 PM&#39;,&#39;2&#39;,this)">2:10 PM · 3:10 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;3:20 PM&#39;,&#39;4:20 PM&#39;,&#39;2&#39;,this)">3:20 PM · 4:20 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;4:30 PM&#39;,&#39;5:30 PM&#39;,&#39;2&#39;,this)">4:30 PM · 5:30 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;5:40 PM&#39;,&#39;6:40 PM&#39;,&#39;2&#39;,this)">5:40 PM · 6:40 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;6:50 PM&#39;,&#39;7:50 PM&#39;,&#39;2&#39;,this)">6:50 PM · 7:50 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;8:00 PM&#39;,&#39;9:00 PM&#39;,&#39;2&#39;,this)">8:00 PM · 9:00 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;9:10 PM&#39;,&#39;10:10 PM&#39;,&#39;2&#39;,this)">9:10 PM · 10:10 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;10:20 PM&#39;,&#39;11:20 PM&#39;,&#39;2&#39;,this)">10:20 PM · 11:20 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;11:30 PM&#39;,&#39;12:30 AM&#39;,&#39;2&#39;,this)">11:30 PM · 12:30 AM</div></div>
+    </div><div class="court-card">
+      <div class="court-hdr">
+        <span class="court-name">Cancha 3</span>
+        <span class="court-free" style="color:var(--green)">14 libres</span>
+      </div>
+      <div class="pills-wrap"><div class="pill pill-free" onclick="selectSlot(&#39;7:20 AM&#39;,&#39;8:20 AM&#39;,&#39;3&#39;,this)">7:20 AM · 8:20 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;8:30 AM&#39;,&#39;9:30 AM&#39;,&#39;3&#39;,this)">8:30 AM · 9:30 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;9:40 AM&#39;,&#39;10:40 AM&#39;,&#39;3&#39;,this)">9:40 AM · 10:40 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;10:50 AM&#39;,&#39;11:50 AM&#39;,&#39;3&#39;,this)">10:50 AM · 11:50 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;12:00 PM&#39;,&#39;1:00 PM&#39;,&#39;3&#39;,this)">12:00 PM · 1:00 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;1:10 PM&#39;,&#39;2:10 PM&#39;,&#39;3&#39;,this)">1:10 PM · 2:10 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;2:20 PM&#39;,&#39;3:20 PM&#39;,&#39;3&#39;,this)">2:20 PM · 3:20 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;3:30 PM&#39;,&#39;4:30 PM&#39;,&#39;3&#39;,this)">3:30 PM · 4:30 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;4:40 PM&#39;,&#39;5:40 PM&#39;,&#39;3&#39;,this)">4:40 PM · 5:40 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;5:50 PM&#39;,&#39;6:50 PM&#39;,&#39;3&#39;,this)">5:50 PM · 6:50 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;7:00 PM&#39;,&#39;8:00 PM&#39;,&#39;3&#39;,this)">7:00 PM · 8:00 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;8:10 PM&#39;,&#39;9:10 PM&#39;,&#39;3&#39;,this)">8:10 PM · 9:10 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;9:20 PM&#39;,&#39;10:20 PM&#39;,&#39;3&#39;,this)">9:20 PM · 10:20 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;10:30 PM&#39;,&#39;11:30 PM&#39;,&#39;3&#39;,this)">10:30 PM · 11:30 PM</div></div>
+    </div><div class="court-card">
+      <div class="court-hdr">
+        <span class="court-name">Cancha 4</span>
+        <span class="court-free" style="color:var(--green)">14 libres</span>
+      </div>
+      <div class="pills-wrap"><div class="pill pill-free" onclick="selectSlot(&#39;7:30 AM&#39;,&#39;8:30 AM&#39;,&#39;4&#39;,this)">7:30 AM · 8:30 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;8:40 AM&#39;,&#39;9:40 AM&#39;,&#39;4&#39;,this)">8:40 AM · 9:40 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;9:50 AM&#39;,&#39;10:50 AM&#39;,&#39;4&#39;,this)">9:50 AM · 10:50 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;11:00 AM&#39;,&#39;12:00 PM&#39;,&#39;4&#39;,this)">11:00 AM · 12:00 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;12:10 PM&#39;,&#39;1:10 PM&#39;,&#39;4&#39;,this)">12:10 PM · 1:10 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;1:20 PM&#39;,&#39;2:20 PM&#39;,&#39;4&#39;,this)">1:20 PM · 2:20 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;2:30 PM&#39;,&#39;3:30 PM&#39;,&#39;4&#39;,this)">2:30 PM · 3:30 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;3:40 PM&#39;,&#39;4:40 PM&#39;,&#39;4&#39;,this)">3:40 PM · 4:40 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;4:50 PM&#39;,&#39;5:50 PM&#39;,&#39;4&#39;,this)">4:50 PM · 5:50 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;6:00 PM&#39;,&#39;7:00 PM&#39;,&#39;4&#39;,this)">6:00 PM · 7:00 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;7:10 PM&#39;,&#39;8:10 PM&#39;,&#39;4&#39;,this)">7:10 PM · 8:10 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;8:20 PM&#39;,&#39;9:20 PM&#39;,&#39;4&#39;,this)">8:20 PM · 9:20 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;9:30 PM&#39;,&#39;10:30 PM&#39;,&#39;4&#39;,this)">9:30 PM · 10:30 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;10:40 PM&#39;,&#39;11:40 PM&#39;,&#39;4&#39;,this)">10:40 PM · 11:40 PM</div></div>
+    </div><div class="court-card">
+      <div class="court-hdr">
+        <span class="court-name">Cancha 5</span>
+        <span class="court-free" style="color:var(--green)">14 libres</span>
+      </div>
+      <div class="pills-wrap"><div class="pill pill-free" onclick="selectSlot(&#39;7:40 AM&#39;,&#39;8:40 AM&#39;,&#39;5&#39;,this)">7:40 AM · 8:40 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;8:50 AM&#39;,&#39;9:50 AM&#39;,&#39;5&#39;,this)">8:50 AM · 9:50 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;10:00 AM&#39;,&#39;11:00 AM&#39;,&#39;5&#39;,this)">10:00 AM · 11:00 AM</div><div class="pill pill-free" onclick="selectSlot(&#39;11:10 AM&#39;,&#39;12:10 PM&#39;,&#39;5&#39;,this)">11:10 AM · 12:10 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;12:20 PM&#39;,&#39;1:20 PM&#39;,&#39;5&#39;,this)">12:20 PM · 1:20 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;1:30 PM&#39;,&#39;2:30 PM&#39;,&#39;5&#39;,this)">1:30 PM · 2:30 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;2:40 PM&#39;,&#39;3:40 PM&#39;,&#39;5&#39;,this)">2:40 PM · 3:40 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;3:50 PM&#39;,&#39;4:50 PM&#39;,&#39;5&#39;,this)">3:50 PM · 4:50 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;5:00 PM&#39;,&#39;6:00 PM&#39;,&#39;5&#39;,this)">5:00 PM · 6:00 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;6:10 PM&#39;,&#39;7:10 PM&#39;,&#39;5&#39;,this)">6:10 PM · 7:10 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;7:20 PM&#39;,&#39;8:20 PM&#39;,&#39;5&#39;,this)">7:20 PM · 8:20 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;8:30 PM&#39;,&#39;9:30 PM&#39;,&#39;5&#39;,this)">8:30 PM · 9:30 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;9:40 PM&#39;,&#39;10:40 PM&#39;,&#39;5&#39;,this)">9:40 PM · 10:40 PM</div><div class="pill pill-free" onclick="selectSlot(&#39;10:50 PM&#39;,&#39;11:50 PM&#39;,&#39;5&#39;,this)">10:50 PM · 11:50 PM</div></div>
+    </div></div>
+
+      <!-- Avail mobile: canchas colapsables -->
+      <div id="courts-mobile" style="padding:4px 0 100px"><div class="court-block">
+      <div class="court-hdr-mobile" onclick="mobileToggle(&#39;mob-court-1&#39;)">
+        <div>
+          <div class="court-name-mobile">CANCHA 1</div>
+          <div class="court-free-mobile" style="color:var(--green)">4 libres</div>
+        </div>
+        <span class="court-arrow" id="mob-court-1-arrow">▼</span>
+      </div>
+      <div class="court-slots-mobile" id="mob-court-1-body">
+        <div class="court-slots-inner"><div class="pill pill-locked">7:00 AM <span style="opacity:.4">·</span> 8:00 AM</div><div class="pill pill-locked">8:10 AM <span style="opacity:.4">·</span> 9:10 AM</div><div class="pill pill-booked">9:20 AM <span style="opacity:.4">·</span> 10:20 AM</div><div class="pill pill-booked">10:30 AM <span style="opacity:.4">·</span> 11:30 AM</div><div class="pill pill-booked">11:40 AM <span style="opacity:.4">·</span> 12:40 PM</div><div class="pill pill-locked">12:50 PM <span style="opacity:.4">·</span> 1:50 PM</div><div class="pill pill-locked">2:00 PM <span style="opacity:.4">·</span> 3:00 PM</div><div class="pill pill-booked">3:10 PM <span style="opacity:.4">·</span> 4:10 PM</div><div class="pill pill-booked">4:20 PM <span style="opacity:.4">·</span> 5:20 PM</div><div class="pill pill-booked">5:30 PM <span style="opacity:.4">·</span> 6:30 PM</div><div class="pill pill-booked">6:40 PM <span style="opacity:.4">·</span> 7:40 PM</div><div class="pill pill-booked">7:50 PM <span style="opacity:.4">·</span> 8:50 PM</div><div class="pill pill-booked">9:00 PM <span style="opacity:.4">·</span> 10:00 PM</div><div class="pill pill-maint">10:10 PM <span style="opacity:.4">·</span> 11:10 PM</div><div class="pill pill-maint">11:20 PM <span style="opacity:.4">·</span> 12:20 AM</div></div>
+      </div>
+    </div><div class="court-block">
+      <div class="court-hdr-mobile" onclick="mobileToggle(&#39;mob-court-2&#39;)">
+        <div>
+          <div class="court-name-mobile">CANCHA 2</div>
+          <div class="court-free-mobile" style="color:var(--red)">0 libres</div>
+        </div>
+        <span class="court-arrow" id="mob-court-2-arrow">▼</span>
+      </div>
+      <div class="court-slots-mobile" id="mob-court-2-body">
+        <div class="court-slots-inner"><div class="pill pill-maint">7:10 AM <span style="opacity:.4">·</span> 8:10 AM</div><div class="pill pill-maint">8:20 AM <span style="opacity:.4">·</span> 9:20 AM</div><div class="pill pill-maint">9:30 AM <span style="opacity:.4">·</span> 10:30 AM</div><div class="pill pill-maint">10:40 AM <span style="opacity:.4">·</span> 11:40 AM</div><div class="pill pill-maint">11:50 AM <span style="opacity:.4">·</span> 12:50 PM</div><div class="pill pill-maint">1:00 PM <span style="opacity:.4">·</span> 2:00 PM</div><div class="pill pill-maint">2:10 PM <span style="opacity:.4">·</span> 3:10 PM</div><div class="pill pill-booked">3:20 PM <span style="opacity:.4">·</span> 4:20 PM</div><div class="pill pill-booked">4:30 PM <span style="opacity:.4">·</span> 5:30 PM</div><div class="pill pill-booked">5:40 PM <span style="opacity:.4">·</span> 6:40 PM</div><div class="pill pill-mine">✓ 6:50 PM <span style="opacity:.4">·</span> 7:50 PM</div><div class="pill pill-booked">8:00 PM <span style="opacity:.4">·</span> 9:00 PM</div><div class="pill pill-booked">9:10 PM <span style="opacity:.4">·</span> 10:10 PM</div><div class="pill pill-maint">10:20 PM <span style="opacity:.4">·</span> 11:20 PM</div><div class="pill pill-maint">11:30 PM <span style="opacity:.4">·</span> 12:30 AM</div></div>
+      </div>
+    </div><div class="court-block">
+      <div class="court-hdr-mobile" onclick="mobileToggle(&#39;mob-court-3&#39;)">
+        <div>
+          <div class="court-name-mobile">CANCHA 3</div>
+          <div class="court-free-mobile" style="color:var(--green)">5 libres</div>
+        </div>
+        <span class="court-arrow" id="mob-court-3-arrow">▼</span>
+      </div>
+      <div class="court-slots-mobile" id="mob-court-3-body">
+        <div class="court-slots-inner"><div class="pill pill-locked">7:20 AM <span style="opacity:.4">·</span> 8:20 AM</div><div class="pill pill-booked">8:30 AM <span style="opacity:.4">·</span> 9:30 AM</div><div class="pill pill-booked">9:40 AM <span style="opacity:.4">·</span> 10:40 AM</div><div class="pill pill-locked">10:50 AM <span style="opacity:.4">·</span> 11:50 AM</div><div class="pill pill-locked">12:00 PM <span style="opacity:.4">·</span> 1:00 PM</div><div class="pill pill-locked">1:10 PM <span style="opacity:.4">·</span> 2:10 PM</div><div class="pill pill-locked">2:20 PM <span style="opacity:.4">·</span> 3:20 PM</div><div class="pill pill-booked">3:30 PM <span style="opacity:.4">·</span> 4:30 PM</div><div class="pill pill-booked">4:40 PM <span style="opacity:.4">·</span> 5:40 PM</div><div class="pill pill-booked">5:50 PM <span style="opacity:.4">·</span> 6:50 PM</div><div class="pill pill-booked">7:00 PM <span style="opacity:.4">·</span> 8:00 PM</div><div class="pill pill-booked">8:10 PM <span style="opacity:.4">·</span> 9:10 PM</div><div class="pill pill-booked">9:20 PM <span style="opacity:.4">·</span> 10:20 PM</div><div class="pill pill-maint">10:30 PM <span style="opacity:.4">·</span> 11:30 PM</div></div>
+      </div>
+    </div><div class="court-block">
+      <div class="court-hdr-mobile" onclick="mobileToggle(&#39;mob-court-4&#39;)">
+        <div>
+          <div class="court-name-mobile">CANCHA 4</div>
+          <div class="court-free-mobile" style="color:var(--orange)">2 libres</div>
+        </div>
+        <span class="court-arrow" id="mob-court-4-arrow">▼</span>
+      </div>
+      <div class="court-slots-mobile" id="mob-court-4-body">
+        <div class="court-slots-inner"><div class="pill pill-maint">7:30 AM <span style="opacity:.4">·</span> 8:30 AM</div><div class="pill pill-maint">8:40 AM <span style="opacity:.4">·</span> 9:40 AM</div><div class="pill pill-maint">9:50 AM <span style="opacity:.4">·</span> 10:50 AM</div><div class="pill pill-maint">11:00 AM <span style="opacity:.4">·</span> 12:00 PM</div><div class="pill pill-maint">12:10 PM <span style="opacity:.4">·</span> 1:10 PM</div><div class="pill pill-locked">1:20 PM <span style="opacity:.4">·</span> 2:20 PM</div><div class="pill pill-locked">2:30 PM <span style="opacity:.4">·</span> 3:30 PM</div><div class="pill pill-maint">3:40 PM <span style="opacity:.4">·</span> 4:40 PM</div><div class="pill pill-maint">4:50 PM <span style="opacity:.4">·</span> 5:50 PM</div><div class="pill pill-maint">6:00 PM <span style="opacity:.4">·</span> 7:00 PM</div><div class="pill pill-maint">7:10 PM <span style="opacity:.4">·</span> 8:10 PM</div><div class="pill pill-maint">8:20 PM <span style="opacity:.4">·</span> 9:20 PM</div><div class="pill pill-maint">9:30 PM <span style="opacity:.4">·</span> 10:30 PM</div><div class="pill pill-maint">10:40 PM <span style="opacity:.4">·</span> 11:40 PM</div></div>
+      </div>
+    </div><div class="court-block">
+      <div class="court-hdr-mobile" onclick="mobileToggle(&#39;mob-court-5&#39;)">
+        <div>
+          <div class="court-name-mobile">CANCHA 5</div>
+          <div class="court-free-mobile" style="color:var(--red)">0 libres</div>
+        </div>
+        <span class="court-arrow" id="mob-court-5-arrow">▼</span>
+      </div>
+      <div class="court-slots-mobile" id="mob-court-5-body">
+        <div class="court-slots-inner"><div class="pill pill-maint">7:40 AM <span style="opacity:.4">·</span> 8:40 AM</div><div class="pill pill-maint">8:50 AM <span style="opacity:.4">·</span> 9:50 AM</div><div class="pill pill-maint">10:00 AM <span style="opacity:.4">·</span> 11:00 AM</div><div class="pill pill-maint">11:10 AM <span style="opacity:.4">·</span> 12:10 PM</div><div class="pill pill-maint">12:20 PM <span style="opacity:.4">·</span> 1:20 PM</div><div class="pill pill-maint">1:30 PM <span style="opacity:.4">·</span> 2:30 PM</div><div class="pill pill-maint">2:40 PM <span style="opacity:.4">·</span> 3:40 PM</div><div class="pill pill-maint">3:50 PM <span style="opacity:.4">·</span> 4:50 PM</div><div class="pill pill-maint">5:00 PM <span style="opacity:.4">·</span> 6:00 PM</div><div class="pill pill-maint">6:10 PM <span style="opacity:.4">·</span> 7:10 PM</div><div class="pill pill-maint">7:20 PM <span style="opacity:.4">·</span> 8:20 PM</div><div class="pill pill-maint">8:30 PM <span style="opacity:.4">·</span> 9:30 PM</div><div class="pill pill-maint">9:40 PM <span style="opacity:.4">·</span> 10:40 PM</div><div class="pill pill-maint">10:50 PM <span style="opacity:.4">·</span> 11:50 PM</div></div>
+      </div>
+    </div></div>
+
+    </div><!-- /right -->
+  </div><!-- /main -->
+</div><!-- /shell -->
+
+<script>
+const CREDS = { email: "fvictoriomarino@gmail.com", password: "Billabong91" };
+const API = (() => { const h = window.location.hostname; return (h===''||h==='localhost') ? 'http://localhost:8080' : `http://${h}:8080`; })();
+const MY_UID = "SzmPBOctt5cvhs0hW70JCxImakn1";
+
+let jobs = [];
+let selectedSlot = null;
+let rawBookings = [];
+let courts = [];
+let confirmedBookings = [];
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let mobResUserClosed = false;
+let mobCalUserOpen = false;
+const availCache = {};
+const CACHE_TTL = 60000;
+
+// ===== INIT =====
+window.onload = () => {
+  loadJobs();
+  setInterval(loadJobs, 5000);
+  setInterval(renderJobs, 1000);
+  updateClock(); setInterval(updateClock, 1000);
+
+  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+  document.getElementById('b-fecha').value = fmtDate(tomorrow);
+  document.getElementById('b-fecha').addEventListener('change', ()=>{ cancelSelect(); updateDateDisplay(); loadAvail(); updateNavButtons(); });
+  loadAvail();
+  updateDateDisplay();
+  updateNavButtons();
+  loadMisTurnos();
+};
+
+
+// ===== MOBILE HELPERS =====
+function isMobile() { return window.innerWidth <= 700; }
+
+function mobileToggle(id) {
+  const body  = document.getElementById(id + '-body');
+  const arrow = document.getElementById(id + '-arrow');
+  if (!body) return;
+  const isOpen = body.classList.contains('open');
+  if (!isOpen) {
+    body.classList.add('open');
+    body.style.maxHeight = '3000px';
+    if (id === 'mob-res') mobResUserClosed = false;
+    if (id === 'mob-cal') { mobCalUserOpen = true; setTimeout(() => renderCalendar(), 50); }
+  } else {
+    body.style.maxHeight = '0';
+    body.classList.remove('open');
+    if (id === 'mob-res') mobResUserClosed = true;
+    if (id === 'mob-cal') mobCalUserOpen = false;
+  }
+  if (arrow) arrow.classList.toggle('open');
+}
+
+function renderCourtsMobile(avail) {
+  const container = document.getElementById('courts-mobile');
+  if (!container) return;
+  const openCourts = new Set();
+  container.querySelectorAll('.court-slots-mobile.open').forEach(el => openCourts.add(el.id));
+
+  const fecha = document.getElementById('b-fecha').value;
+  const filterOnly = document.getElementById('filter-tog').checked;
+  const COURTS = Object.keys(COURT_SLOTS||{}).sort();
+
+  const bookedMap = {};
+  COURTS.forEach(c => bookedMap[c] = {});
+  avail.forEach(b => {
+    const c = String(b.courtNr);
+    if (!bookedMap[c]) bookedMap[c] = {};
+    bookedMap[c][b.startTime] = b;
+  });
+
+  const miTurnoHoy = avail.find(b => b.ownerUid===MY_UID && b.status==='BOOKED');
+  const jobProgramadoHoy = jobs.find(j => j.fecha===fecha && (j.status==='pending'||j.status==='running'));
+  const bloqueado = !!(miTurnoHoy || jobProgramadoHoy);
+
+  let html = '';
+  COURTS.forEach(c => {
+    const allSlots = (COURT_SLOTS[c]||[]).filter(t => !isPast(fecha, t));
+    if (!allSlots.length) return;
+
+    const slotData = allSlots.map(startTime => {
+      const endTime = calcEnd(startTime);
+      const booking = bookedMap[c]?.[startTime];
+      if (!booking) return {startTime, endTime, status:'free'};
+      if (booking.ownerUid === MY_UID) return {startTime, endTime, status:'mine', booking};
+      if (booking.status === 'BOOKED') return {startTime, endTime, status:'booked', booking};
+      if (booking.status === 'NOT-AVAILABLE') return {startTime, endTime, status:'maint', booking};
+      return {startTime, endTime, status:'free'};
+    }).map(s => {
+      if (jobProgramadoHoy && s.startTime===jobProgramadoHoy.startTime && String(c)===String(jobProgramadoHoy.courtNr))
+        return {...s, status:'job'};
+      return s;
+    });
+
+    const freeCount = slotData.filter(s => s.status==='free').length;
+    const visibleSlots = filterOnly
+      ? slotData.filter(s => s.status==='free' || s.status==='mine' || s.status==='job')
+      : slotData;
+
+    if (filterOnly && !visibleSlots.length) return;
+
+    let pillsHtml = '';
+    visibleSlots.forEach(s => {
+      const label = `${s.startTime} <span style="opacity:.4">·</span> ${s.endTime}`;
+      if (s.status === 'mine')
+        pillsHtml += `<div class="pill pill-mine">✓ ${label}</div>`;
+      else if (s.status === 'booked')
+        pillsHtml += `<div class="pill pill-booked">${label}</div>`;
+      else if (s.status === 'maint')
+        pillsHtml += `<div class="pill pill-maint">${label}</div>`;
+      else if (s.status === 'job')
+        pillsHtml += `<div class="pill pill-pending">⏰ ${label}</div>`;
+      else if (bloqueado)
+        pillsHtml += `<div class="pill pill-locked">${label}</div>`;
+      else
+        pillsHtml += `<div class="pill pill-free" onclick="selectSlot('${s.startTime}','${s.endTime}','${c}',this)">${label}</div>`;
+    });
+
+    const freeColor = freeCount===0?'var(--red)':freeCount<=3?'var(--orange)':'var(--green)';
+    const courtId = 'mob-court-' + c;
+    html += `<div class="court-block">
+      <div class="court-hdr-mobile" onclick="mobileToggle('${courtId}')">
+        <div>
+          <div class="court-name-mobile">CANCHA ${c}</div>
+          <div class="court-free-mobile" style="color:${freeColor}">${freeCount} libre${freeCount!==1?'s':''}</div>
+        </div>
+        <span class="court-arrow" id="${courtId}-arrow">&#9660;</span>
+      </div>
+      <div class="court-slots-mobile" id="${courtId}-body">
+        <div class="court-slots-inner">${pillsHtml}</div>
+      </div>
+    </div>`;
+  });
+
+  container.innerHTML = html || '<div style="padding:20px;text-align:center;font-family:var(--mono);font-size:12px;color:var(--t2)">Sin turnos disponibles</div>';
+  openCourts.forEach(id => {
+    const body = document.getElementById(id);
+    const arrow = document.getElementById(id.replace('-body','-arrow'));
+    if (body) body.classList.add('open');
+    if (arrow) arrow.classList.add('open');
+  });
+}
+
+// ===== CLOCK =====
+function updateClock() {
+  const n = new Date();
+  document.getElementById('clock').textContent = n.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+  document.getElementById('clock-date').textContent = n.toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short'}).toUpperCase();
+}
+
+// ===== DATE =====
+function fmtDate(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function updateDateDisplay() {
+  const val = document.getElementById('b-fecha').value;
+  if (!val) return;
+  const d = new Date(val+'T00:00:00');
+  const dias=['DOMINGO','LUNES','MARTES','MIÉRCOLES','JUEVES','VIERNES','SÁBADO'];
+  const meses=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+  document.getElementById('date-display').textContent=`${dias[d.getDay()]} ${d.getDate()} ${meses[d.getMonth()]} ${d.getFullYear()}`;
+}
+function shiftDate(delta) {
+  const d = new Date(document.getElementById('b-fecha').value+'T00:00:00');
+  d.setDate(d.getDate()+delta);
+  const today = new Date(); today.setHours(0,0,0,0);
+  if (d < today) return;
+  document.getElementById('b-fecha').value = fmtDate(d);
+  cancelSelect(); updateDateDisplay(); loadAvail(); updateNavButtons();
+}
+function updateNavButtons() {
+  const val = document.getElementById('b-fecha').value;
+  document.getElementById('btn-prev').disabled = val <= fmtDate(new Date());
+}
+function formatFecha(f) {
+  const [y,m,d]=f.split('-');
+  return `${parseInt(d)} ${['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][parseInt(m)-1]} ${y}`;
+}
+
+// ===== MIS RESERVAS =====
+
+// Fetch disponibilidad con cache de 60s
+async function fetchDisponibilidad(fecha) {
+  const now = Date.now();
+  if (availCache[fecha] && (now - availCache[fecha].ts) < CACHE_TTL) {
+    return availCache[fecha].data;
+  }
+  const r = await fetch(`${API}/api/disponibilidad?date=${fecha}`);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const data = await r.json();
+  availCache[fecha] = {data, ts: now};
+  return data;
+}
+
+async function loadMisTurnos() {
+  document.getElementById('res-cards').innerHTML = '<div class="empty-res"><span class="spinner"></span></div>';
+  const today = new Date();
+
+  // Solo pedir fechas relevantes: hoy + mañana + días con jobs pendientes
+  const dateSet = new Set();
+  for (let i=0; i<=1; i++) {
+    const d=new Date(today); d.setDate(today.getDate()+i); dateSet.add(fmtDate(d));
+  }
+  // Agregar fechas de jobs pendientes
+  jobs.filter(j=>j.status==='pending'||j.status==='running'||j.status==='ok').forEach(j=>dateSet.add(j.fecha));
+  const dates = [...dateSet].sort();
+
+  confirmedBookings = [];
+  await Promise.all(dates.map(async fecha => {
+    try {
+      const data = await fetchDisponibilidad(fecha);
+      const bookings = data.bookings||data||[];
+      bookings.filter(b=>b.ownerUid===MY_UID&&b.status==='BOOKED'&&!isPast(fecha,b.startTime)).forEach(b=>confirmedBookings.push({...b,fecha}));
+    } catch(e){}
+  }));
+  confirmedBookings.sort((a,b)=>a.fecha!==b.fecha?a.fecha.localeCompare(b.fecha):parseTime(a.startTime)-parseTime(b.startTime));
+  renderResCards();
+  updateStatus();
+  renderCalendar();
+  renderAvail();
+}
+
+function renderResCards() {
+  // Preservar estado open del panel mobile
+  const mobResBody = document.getElementById('mob-res-body');
+  const mobResWasOpen = mobResBody?.classList.contains('open');
+  const el = document.getElementById('res-cards');
+  const elMob = document.getElementById('res-cards-mob');
+  const diasEs=['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'];
+  const mesesEs=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+
+  // Combinar confirmadas + jobs ordenados por fecha
+  const allItems = [];
+  confirmedBookings.forEach((b,idx) => allItems.push({type:'confirmed', data:b, idx}));
+  jobs.filter(j=>j.status!=='ok'||true).forEach(j => allItems.push({type:'job', data:j}));
+  allItems.sort((a,b)=>{
+    const fa = a.data.fecha; const fb = b.data.fecha;
+    if (fa!==fb) return fa.localeCompare(fb);
+    return parseTime(a.data.startTime)-parseTime(b.data.startTime);
+  });
+
+  if (!allItems.length) {
+    el.innerHTML = '<div class="empty-res">Sin reservas próximas</div>';
+    if (elMob) elMob.innerHTML = '<div class="empty-res">Sin reservas próximas</div>';
+    return;
+  }
+
+  const cardsHtml = allItems.map(item => {
+    const d = item.data;
+    const fd = new Date(d.fecha+'T00:00:00');
+    const diaStr = `${diasEs[fd.getDay()]} ${fd.getDate()} ${mesesEs[fd.getMonth()]}`;
+    const dateStr = diaStr;
+
+    if (item.type === 'confirmed') {
+      const idx = item.idx;
+      return `<div class="rcard confirmed" id="conf-${idx}">
+        <div class="rcard-top">
+          <div>
+            <div class="rcard-date">${dateStr}</div>
+            <div class="rcard-time">${d.startTime} → ${d.endTime}</div>
+            <div class="rcard-court">Cancha ${d.courtNr}${d.rival?` · <i>vs ${d.rival}</i>`:''}</div>
+          </div>
+          <div class="rcard-actions">
+            <button class="rcard-btn" onclick="editRivalCard('confirmed',${idx})" title="Editar rival">✏</button>
+            <a class="rcard-btn" href="${gcalLink(d.fecha,d.courtNr,d.startTime,d.endTime,d.rival||'')}" target="_blank" title="Google Calendar">📅</a>
+            <button class="rcard-btn del" onclick="cancelConfirmed(${idx})" title="Cancelar">✕</button>
+          </div>
+        </div>
+        <div><span class="rcard-badge ok"><span class="sdot"></span>Confirmada</span></div>
+      </div>`;
+    } else {
+      const j = d;
+      const execAt = new Date(j.execAt.replace ? j.execAt : j.execAt);
+      const diff = execAt - new Date();
+      let countdown = '';
+      if ((j.status==='pending'||j.status==='running') && diff>0) {
+        const h=Math.floor(diff/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+        countdown = h>0?`${h}h ${m}m`:m>0?`${m}m ${s}s`:`${s}s`;
+      }
+      const badgeCls = {pending:'sched',running:'run',ok:'ok',error:'err',expired:'err'}[j.status]||'sched';
+      const badgeTxt = {pending:'Programada',running:'Ejecutando…',ok:'Confirmada',error:'Error',expired:'Expirada'}[j.status]||j.status;
+      const cardCls = j.status==='error'||j.status==='expired'?'error':j.status==='ok'?'confirmed':'scheduled';
+      return `<div class="rcard ${cardCls}" id="jcard-${j.id}">
+        <div class="rcard-top">
+          <div>
+            <div class="rcard-date">${dateStr}</div>
+            <div class="rcard-time">${j.startTime} → ${j.endTime}</div>
+            <div class="rcard-court">Cancha ${j.courtNr}${j.rival?` · <i>vs ${j.rival}</i>`:''}</div>
+            ${countdown?`<div class="rcard-countdown">⏳ ${countdown}</div>`:''}
+            ${j.error?`<div style="font-family:var(--mono);font-size:9px;color:var(--red);margin-top:2px">${j.error}</div>`:''}
+          </div>
+          <div class="rcard-actions">
+            ${j.status==='pending'?`<button class="rcard-btn" onclick="editRivalCard('job',${j.id})" title="Editar rival">✏</button>`:''}
+            ${j.status!=='running'?`<button class="rcard-btn del" onclick="deleteJob(${j.id})" title="Eliminar">✕</button>`:''}
+          </div>
+        </div>
+        <div><span class="rcard-badge ${badgeCls}"><span class="sdot"></span>${badgeTxt}</span></div>
+      </div>`;
+    }
+  }).join('');
+  el.innerHTML = cardsHtml;
+  if (elMob) elMob.innerHTML = cardsHtml;
+  const mobCount = document.getElementById('mob-res-count');
+  if (mobCount) mobCount.textContent = allItems.length || '—';
+}
+
+function editRivalCard(type, id) {
+  let cardEl, currentRival='';
+  if (type==='confirmed') {
+    const b=confirmedBookings[id]; if(!b) return;
+    currentRival=b.rival||''; cardEl=document.getElementById(`conf-${id}`);
+  } else {
+    const j=jobs.find(j=>j.id===id); if(!j) return;
+    currentRival=j.rival||''; cardEl=document.getElementById(`jcard-${j.id}`);
+  }
+  if (!cardEl) return;
+  const ex=cardEl.querySelector('.rival-editor-inline');
+  if (ex) { ex.remove(); return; }
+  const ed=document.createElement('div');
+  ed.className='rival-editor-inline';
+  ed.innerHTML=`<input type="text" value="${currentRival}" placeholder="Rival..." maxlength="40"><button class="rsave">✓</button><button class="rcanc">✕</button>`;
+  cardEl.appendChild(ed);
+  const inp=ed.querySelector('input'); inp.focus(); inp.select();
+  ed.querySelector('.rcanc').onclick=()=>ed.remove();
+  ed.querySelector('.rsave').onclick=async()=>{
+    const val=inp.value.trim();
+    if (type==='confirmed') { confirmedBookings[id].rival=val; renderResCards(); }
+    else {
+      const j=jobs.find(j=>j.id===id);
+      if(j){j.rival=val;await fetch(`${API}/api/jobs`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(j)});renderResCards();}
+    }
+  };
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')ed.querySelector('.rsave').click();if(e.key==='Escape')ed.remove();});
+}
+
+function updateStatus() {
+  const confirmed = confirmedBookings.length;
+  const programadas = jobs.filter(j=>j.status==='pending'||j.status==='running').length;
+  const errors = jobs.filter(j=>j.status==='error').length;
+  const chips = [];
+  if (confirmed) chips.push(`<div class="status-chip green"><span class="sdot"></span>${confirmed} confirmada${confirmed!==1?'s':''}</div>`);
+  if (programadas) chips.push(`<div class="status-chip purple"><span class="sdot"></span>${programadas} programada${programadas!==1?'s':''}</div>`);
+  if (errors) chips.push(`<div class="status-chip" style="background:var(--rdim);color:var(--red);border-color:rgba(240,112,106,.25)"><span class="sdot"></span>${errors} con error</div>`);
+  document.getElementById('hdr-status').innerHTML = chips.join('');
+  const statusEl = document.getElementById('misturnos-status');
+  if (statusEl) {
+    const parts=[];
+    if(confirmed) parts.push(`${confirmed} confirmada${confirmed!==1?'s':''}`);
+    if(programadas) parts.push(`${programadas} programada${programadas!==1?'s':''}`);
+    statusEl.textContent = parts.join(' · ') || 'sin reservas';
+  }
+}
+
+// ===== CALENDAR =====
+function renderCalendar() {
+  const confirmed = new Set(confirmedBookings.map(b=>b.fecha));
+  const pending   = new Set(jobs.filter(j=>j.status==='pending'||j.status==='running').map(j=>j.fecha));
+  const meses=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const today=new Date(); today.setHours(0,0,0,0);
+  const selectedDate = document.getElementById('b-fecha').value;
+
+  document.getElementById('cal-title').textContent=`${meses[calMonth].substring(0,3).toUpperCase()} ${calYear}`;
+
+  const firstDay=new Date(calYear,calMonth,1);
+  const lastDay=new Date(calYear,calMonth+1,0);
+  const startDow=(firstDay.getDay()+6)%7;
+
+  let html='<div class="cal-dow">L</div><div class="cal-dow">M</div><div class="cal-dow">X</div><div class="cal-dow">J</div><div class="cal-dow">V</div><div class="cal-dow">S</div><div class="cal-dow">D</div>';
+
+  for(let i=0;i<startDow;i++){
+    const d=new Date(calYear,calMonth,1-(startDow-i));
+    html+=`<div class="cal-day other-month">${d.getDate()}</div>`;
+  }
+  for(let d=1;d<=lastDay.getDate();d++){
+    const fechaStr=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dt=new Date(calYear,calMonth,d);
+    const isToday=dt.getTime()===today.getTime();
+    const isSel=fechaStr===selectedDate;
+    const hasC=confirmed.has(fechaStr);
+    const hasP=pending.has(fechaStr);
+    const cls=['cal-day',isToday?'today':'',isSel?'selected':'',(hasC||hasP)&&!isSel?'has-any':''].filter(Boolean).join(' ');
+    const dots=(hasC||hasP)?`<div class="cal-dots">${hasC?'<div class="dot-g"></div>':''}${hasP?'<div class="dot-p"></div>':''}</div>`:'';
+    html+=`<div class="${cls}" onclick="jumpToDate('${fechaStr}')">${d}${dots}</div>`;
+  }
+  const rem=(7-((startDow+lastDay.getDate())%7))%7;
+  for(let i=1;i<=rem;i++) html+=`<div class="cal-day other-month">${i}</div>`;
+
+  document.getElementById('cal-grid').innerHTML=html;
+  // Sincronizar calendario mobile si existe
+  const mobGrid = document.getElementById('cal-grid-mob');
+  const mobTitle = document.getElementById('cal-title-mob');
+  if (mobGrid) mobGrid.innerHTML = html;
+  if (mobTitle) mobTitle.textContent = `${meses[calMonth].substring(0,3).toUpperCase()} ${calYear}`;
+}
+
+function jumpToDate(fecha) {
+  const today=new Date(); today.setHours(0,0,0,0);
+  const d=new Date(fecha+'T00:00:00');
+  if(d<today) return;
+  document.getElementById('b-fecha').value=fecha;
+  cancelSelect(); updateDateDisplay(); loadAvail(); updateNavButtons();
+  renderCalendar();
+}
+
+function calShift(dir) {
+  calMonth+=dir;
+  if(calMonth>11){calMonth=0;calYear++;}
+  if(calMonth<0){calMonth=11;calYear--;}
+  renderCalendar();
+}
+
+// ===== SLOTS =====
+const COURT_SLOTS = {
+  '1':['7:00 AM','8:10 AM','9:20 AM','10:30 AM','11:40 AM','12:50 PM','2:00 PM','3:10 PM','4:20 PM','5:30 PM','6:40 PM','7:50 PM','9:00 PM','10:10 PM','11:20 PM'],
+  '2':['7:10 AM','8:20 AM','9:30 AM','10:40 AM','11:50 AM','1:00 PM','2:10 PM','3:20 PM','4:30 PM','5:40 PM','6:50 PM','8:00 PM','9:10 PM','10:20 PM','11:30 PM'],
+  '3':['7:20 AM','8:30 AM','9:40 AM','10:50 AM','12:00 PM','1:10 PM','2:20 PM','3:30 PM','4:40 PM','5:50 PM','7:00 PM','8:10 PM','9:20 PM','10:30 PM'],
+  '4':['7:30 AM','8:40 AM','9:50 AM','11:00 AM','12:10 PM','1:20 PM','2:30 PM','3:40 PM','4:50 PM','6:00 PM','7:10 PM','8:20 PM','9:30 PM','10:40 PM'],
+  '5':['7:40 AM','8:50 AM','10:00 AM','11:10 AM','12:20 PM','1:30 PM','2:40 PM','3:50 PM','5:00 PM','6:10 PM','7:20 PM','8:30 PM','9:40 PM','10:50 PM']
+};
+function parseTime(t){const[time,ap]=t.split(' ');let[h,m]=time.split(':').map(Number);if(ap==='PM'&&h!==12)h+=12;if(ap==='AM'&&h===12)h=0;return h*60+m;}
+function calcEnd(startTime){const mins=parseTime(startTime)+60;let h=Math.floor(mins/60)%24,m=mins%60;const ap=h>=12?'PM':'AM';if(h>12)h-=12;if(h===0)h=12;return `${h}:${m.toString().padStart(2,'0')} ${ap}`;}
+function isPast(fecha,hora){const now=new Date(),today=fmtDate(now);if(fecha>today)return false;if(fecha<today)return true;const slot=new Date();const mins=parseTime(hora);slot.setHours(Math.floor(mins/60),mins%60,0,0);return slot<=now;}
+
+// ===== LOAD AVAILABILITY =====
+async function loadAvail() {
+  const fecha=document.getElementById('b-fecha').value;
+  rawBookings=[];courts=[];
+  document.getElementById('avail-wrap').innerHTML='<div class="loading-msg"><span class="spinner"></span>Cargando...</div>';
+  try {
+    const data = await fetchDisponibilidad(fecha);
+    rawBookings=data.bookings||data||[];
+    const cSet=new Set(rawBookings.map(b=>String(b.courtNr)));
+    courts=[...cSet].sort((a,b)=>Number(a)-Number(b));
+    renderAvail();
+  } catch(e) {
+    document.getElementById('avail-wrap').innerHTML=`<div class="loading-msg" style="color:var(--red)">❌ ${e.message}</div>`;
+  }
+}
+
+function renderAvail() {
+  if (document.querySelector('.book-popup')) return; // no destruir popup abierto
+  const fecha=document.getElementById('b-fecha').value;
+  const onlyFree=document.getElementById('filter-tog').checked;
+  const wrap=document.getElementById('avail-wrap');
+
+  const bookedMap={};
+  courts.forEach(c=>bookedMap[c]={});
+  rawBookings.forEach(b=>{const c=String(b.courtNr);if(!bookedMap[c])bookedMap[c]={};bookedMap[c][b.startTime]=b;});
+
+  const miTurnoHoy=rawBookings.find(b=>b.ownerUid===MY_UID&&b.status==='BOOKED');
+  const jobProgramadoHoy=jobs.find(j=>j.fecha===fecha&&(j.status==='pending'||j.status==='running'));
+  const bloqueado=!!(miTurnoHoy||jobProgramadoHoy);
+
+  let bannerHtml='';
+  if(miTurnoHoy){
+    bannerHtml=`<div class="day-banner mine">
+      🔒 <b>Cancha ${miTurnoHoy.courtNr}</b> reservada · ${miTurnoHoy.startTime} → ${calcEnd(miTurnoHoy.startTime)}
+      <small>Cancelá desde Mis Reservas para reservar otro turno</small>
+    </div>`;
+  } else if(jobProgramadoHoy){
+    bannerHtml=`<div class="day-banner sched">
+      ⏰ Programada <b>Cancha ${jobProgramadoHoy.courtNr}</b> · ${jobProgramadoHoy.startTime}
+      <small>Eliminá desde Mis Reservas para programar otro</small>
+    </div>`;
+  }
+
+  const allCourts=Object.keys(COURT_SLOTS).sort();
+  const cards=allCourts.map(c=>{
+    const allSlots=COURT_SLOTS[c].filter(t=>!isPast(fecha,t));
+    if(!allSlots.length) return '';
+    const slotData=allSlots.map(startTime=>{
+      const endTime=calcEnd(startTime);
+      const booking=bookedMap[c]?.[startTime];
+      if(!booking) return{startTime,endTime,status:'free'};
+      if(booking.ownerUid===MY_UID) return{startTime,endTime,status:'mine',booking};
+      if(booking.status==='BOOKED') return{startTime,endTime,status:'booked',booking};
+      if(booking.status==='NOT-AVAILABLE') return{startTime,endTime,status:'maint',booking};
+      return{startTime,endTime,status:'free'};
+    });
+    const freeCount=slotData.filter(s=>s.status==='free').length;
+    const visibleSlots=onlyFree
+      ?slotData.filter(s=>s.status==='free'||s.status==='mine'||(jobProgramadoHoy&&s.startTime===jobProgramadoHoy.startTime&&String(c)===String(jobProgramadoHoy.courtNr)))
+      :slotData;
+    if(onlyFree&&visibleSlots.length===0) return '';
+    const pills=visibleSlots.map(s=>{
+      const label=`${s.startTime} · ${s.endTime}`;
+      const isSel=selectedSlot?.startTime===s.startTime&&selectedSlot?.courtNr===c;
+      const sel=isSel?' pill-sel':'';
+      if(s.status==='mine') return `<div class="pill pill-mine${sel}">✓ ${label}</div>`;
+      if(s.status==='booked') return `<div class="pill pill-booked">${label}</div>`;
+      if(s.status==='maint') return `<div class="pill pill-maint">${label}</div>`;
+      if(jobProgramadoHoy&&s.startTime===jobProgramadoHoy.startTime&&String(c)===String(jobProgramadoHoy.courtNr))
+        return `<div class="pill pill-pending">⏰ ${label}</div>`;
+      if(bloqueado) return `<div class="pill pill-locked">${label}</div>`;
+      return `<div class="pill pill-free${sel}" onclick="selectSlot('${s.startTime}','${s.endTime}','${c}',this)">${label}</div>`;
+    }).join('');
+    const freeColor=freeCount===0?'var(--red)':freeCount<=3?'var(--orange)':'var(--green)';
+    return `<div class="court-card">
+      <div class="court-hdr">
+        <span class="court-name">Cancha ${c}</span>
+        <span class="court-free" style="color:${freeColor}">${freeCount} libre${freeCount!==1?'s':''}</span>
+      </div>
+      <div class="pills-wrap">${pills}</div>
+    </div>`;
+  }).join('');
+
+  const bannerEl = bannerHtml ? `<div style="padding:0 0 8px 0">${bannerHtml}</div>` : '';
+  wrap.innerHTML = bannerEl + (cards || '<div class="empty-state">Sin turnos disponibles</div>');
+  // Render mobile collapsible courts
+  if (isMobile()) renderCourtsMobile(rawBookings || []);
+}
+
+// ===== SELECT SLOT =====
+function selectSlot(startTime,endTime,courtNr,pillEl){
+  selectedSlot={startTime,endTime,courtNr};
+  document.querySelectorAll('.book-popup').forEach(e=>e.remove());
+  document.querySelectorAll('.pill-sel').forEach(e=>e.classList.remove('pill-sel'));
+  if(pillEl) pillEl.classList.add('pill-sel');
+
+  const fecha=document.getElementById('b-fecha').value;
+  const bd=new Date(fecha+'T00:00:00');
+  const ed=new Date(bd); ed.setDate(ed.getDate()-2);
+  const[tp,ap]=startTime.trim().split(' ');
+  let[ph,pm]=tp.split(':').map(Number);
+  if(ap==='PM'&&ph!==12)ph+=12; if(ap==='AM'&&ph===12)ph=0;
+  let eh=ph,em=pm-1; if(em<0){em=59;eh-=1;}
+  const execAt=new Date(`${fmtDate(ed)}T${String(eh).padStart(2,'0')}:${String(em).padStart(2,'0')}:59`);
+  const now=new Date();
+  const execLabel=execAt>now?`⏰ En ${(()=>{const diff=execAt-now;const h=Math.floor(diff/3600000),m=Math.floor((diff%3600000)/60000);return h>24?Math.floor(h/24)+'d '+h%24+'h':h+'h '+m+'m'})()}`:'🚀 Ahora mismo';
+
+  const popup=document.createElement('div');
+  popup.className='book-popup';
+  popup.innerHTML=`<div class="book-popup-inner">
+    <div class="popup-info">
+      <span class="popup-slot">Cancha ${courtNr} · ${startTime} → ${endTime}</span>
+      <span class="popup-meta">${formatFecha(fecha)}</span>
+      <span class="popup-exec">${execLabel}</span>
+    </div>
+    <div class="popup-actions">
+      <input class="popup-rival" id="input-rival" type="text" placeholder="Rival (opcional)" maxlength="40">
+      <button class="btn-book" onclick="reservar()">Reservar</button>
+      <button class="btn-close" onclick="cancelSelect()">✕</button>
+    </div>
+  </div>`;
+
+  const pillsWrap=pillEl?.closest('.pills-wrap');
+  const courtCard=pillEl?.closest('.court-card');
+  if(courtCard){ courtCard.appendChild(popup); popup.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  document.getElementById('input-rival')?.addEventListener('keydown',e=>{if(e.key==='Enter')reservar();if(e.key==='Escape')cancelSelect();});
+}
+
+function cancelSelect(){
+  selectedSlot=null;
+  document.querySelectorAll('.book-popup').forEach(e=>e.remove());
+  document.querySelectorAll('.pill-sel').forEach(e=>e.classList.remove('pill-sel'));
+}
+
+// ===== RESERVAR =====
+async function reservar(){
+  if(!selectedSlot) return;
+  const{startTime,endTime,courtNr}=selectedSlot;
+  const fecha=document.getElementById('b-fecha').value;
+  const rival=(document.getElementById('input-rival')?.value||'').trim();
+
+  const yaConfirmado=confirmedBookings.find(b=>b.fecha===fecha);
+  if(yaConfirmado){toast(`⚠️ Ya tenés la Cancha ${yaConfirmado.courtNr} el ${formatFecha(fecha)}`,'warn');return;}
+  const yaProgramado=jobs.find(j=>j.fecha===fecha&&(j.status==='pending'||j.status==='running'));
+  if(yaProgramado){toast(`⚠️ Ya tenés programada Cancha ${yaProgramado.courtNr} el ${formatFecha(fecha)}`,'warn');return;}
+
+  const bd=new Date(fecha+'T00:00:00');
+  const[timePart,ap]=startTime.trim().split(' ');
+  let[th,tm]=timePart.split(':').map(Number);
+  if(ap==='PM'&&th!==12)th+=12; if(ap==='AM'&&th===12)th=0;
+  let execH=th,execM=tm-1; if(execM<0){execM=59;execH-=1;}
+  const ed=new Date(bd); ed.setDate(ed.getDate()-2);
+  const execAt=new Date(`${fmtDate(ed)}T${String(execH).padStart(2,'0')}:${String(execM).padStart(2,'0')}:59`);
+  const now=new Date();
+
+  if(execAt<=now){
+    toast('Reservando...','info');
+    try{
+      const r=await fetch(`${API}/api/reservar`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fecha,courtNr,startTime,endTime})});
+      const d=await r.json();
+      if(!r.ok||d.error) throw new Error(d.error||'Error');
+      toast(`✅ Cancha ${courtNr} reservada · ${startTime}–${endTime}`,'success');
+      window.open(gcalLink(fecha,courtNr,startTime,endTime,rival),'_blank');
+      cancelSelect(); loadAvail();
+    }catch(e){toast('❌ '+e.message,'error');}
+    return;
+  }
+
+  const job={id:Date.now(),fecha,courtNr,startTime,endTime,rival,execAt:execAt.toISOString(),status:'pending'};
+  try{
+    const r=await fetch(`${API}/api/jobs`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(job)});
+    const d=await r.json();
+    if(!r.ok||d.error) throw new Error(d.error);
+    const diff=execAt-now;
+    const h=Math.floor(diff/3600000),m=Math.floor((diff%3600000)/60000);
+    toast(`⏰ Programada · se ejecuta en ${h}h ${m}m`,'success');
+    cancelSelect(); renderAvail();
+    await loadJobs();
+  }catch(e){toast('❌ '+e.message,'error');}
+}
+
+// ===== JOBS =====
+async function loadJobs(){
+  try{const r=await fetch(`${API}/api/jobs`);jobs=await r.json();renderJobs();}catch(e){}
+}
+function deleteJob(id){
+  const job=jobs.find(j=>j.id===id);
+  const label=job?`Cancha ${job.courtNr} — ${job.fecha}\n${job.startTime} → ${job.endTime}`:'';
+  if(!confirm(`¿Cancelar esta reserva programada?\n\n${label}`)) return;
+  if(!confirm('¿Estás seguro?')) return;
+  fetch(`${API}/api/jobs/delete`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})}).then(()=>loadJobs());
+}
+function renderJobs(){
+  // Preservar estado de secciones mobile antes de re-render
+  const mobResOpen = document.getElementById('mob-res-body')?.classList.contains('open');
+  const mobCalOpen = document.getElementById('mob-cal-body')?.classList.contains('open');
+  // No re-renderizar si hay un editor o popup abierto
+  if (!document.querySelector('.rival-editor-inline')) renderResCards();
+  updateStatus();
+  renderCalendar();
+  if (!document.querySelector('.book-popup')) renderAvail();
+  // Restaurar estado de secciones mobile
+  const resBody = document.getElementById('mob-res-body');
+  const resArrow = document.getElementById('mob-res-arrow');
+  const calBody = document.getElementById('mob-cal-body');
+  const calArrow = document.getElementById('mob-cal-arrow');
+  // Restaurar estado mobile respetando preferencia del usuario
+  if (resBody && !mobResUserClosed && !resBody.classList.contains('open')) {
+    resBody.classList.add('open'); resBody.style.maxHeight='3000px'; if(resArrow) resArrow.classList.add('open');
+  }
+  if (calBody && mobCalUserOpen && !calBody.classList.contains('open')) {
+    calBody.classList.add('open'); calBody.style.maxHeight='3000px'; if(calArrow) calArrow.classList.add('open');
+  }
+}
+
+// ===== CANCELAR CONFIRMADA =====
+async function cancelConfirmed(idx){
+  const b=confirmedBookings[idx]; if(!b) return;
+  const diasEs=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const mesesEs=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const fd=new Date(b.fecha+'T00:00:00');
+  const label=`${diasEs[fd.getDay()]} ${fd.getDate()} ${mesesEs[fd.getMonth()]} · Cancha ${b.courtNr} · ${b.startTime}`;
+  if(!confirm(`¿Cancelar este turno?\n\n${label}`)) return;
+  if(!confirm('¿Estás seguro? Esta acción no se puede deshacer.')) return;
+  try{
+    const r=await fetch(`${API}/api/cancelar`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.id,date:b.fecha,startTime:b.startTime,ownerUid:MY_UID})});
+    const d=await r.json();
+    if(!r.ok||d.error) throw new Error(d.error||'Error');
+    toast(`✅ Turno cancelado · ${label}`,'success');
+    confirmedBookings.splice(idx,1);
+    renderResCards(); updateStatus(); renderCalendar(); renderAvail();
+  }catch(e){toast('❌ '+e.message,'error');}
+}
+
+// ===== GCAL =====
+function gcalLink(fecha,courtNr,startTime,endTime,rival=''){
+  function p2l(f,t){t=t.trim();const[time,ap]=t.split(' ');let[h,m]=time.split(':').map(Number);if(ap==='PM'&&h!==12)h+=12;if(ap==='AM'&&h===12)h=0;const d=new Date(f+'T00:00:00');d.setHours(h,m,0,0);return d.getFullYear().toString()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00';}
+  const titulo=rival?`Tenis SJLTC - Cancha ${courtNr} vs ${rival}`:`Tenis SJLTC - Cancha ${courtNr}`;
+  return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:titulo,dates:`${p2l(fecha,startTime)}/${p2l(fecha,endTime)}`,ctz:'America/Argentina/Buenos_Aires',details:`Cancha: ${courtNr}\nHorario: ${startTime} - ${endTime}`,location:'San Juan Lawn Tennis Club, San Juan, Argentina'}).toString();
+}
+
+// ===== TOAST =====
+function toast(msg,type='info'){
+  const icons={success:'✅',error:'❌',warn:'⚠️',info:'ℹ️'};
+  const el=document.createElement('div');
+  el.className=`toast ${type}`;
+  el.innerHTML=`<span>${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(()=>el.remove(),5000);
+}
+</script>
+
+
+</body></html>
